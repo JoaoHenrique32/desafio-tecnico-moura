@@ -157,6 +157,10 @@ ENV/
 env.bak/
 venv.bak/
 
+# Ignorar banco de dados local
+*.db
+historico.db
+
 # Spyder project settings
 .spyderproject
 .spyproject
