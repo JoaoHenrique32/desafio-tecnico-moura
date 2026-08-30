@@ -21,7 +21,7 @@ A aplicação foi projetada para garantir que as respostas geradas sejam restrit
 
 *   **Linguagem:** Python 3.13
 *   **Framework Web:** Flask (API REST)
-*   **Inteligência Artificial:** Google GenAI SDK (Gemini 2.5 Flash)
+*   **Inteligência Artificial:** Google GenAI SDK (Gemini 3.6 Flash)
 *   **Processamento de Linguagem Natural (Busca):** Scikit-Learn
 *   **Banco de Dados:** SQLite (Embutido/Sem servidor)
 
@@ -39,9 +39,9 @@ A aplicação foi projetada para garantir que as respostas geradas sejam restrit
 
    ``bash/terminal``
 
-   git clone https://github.com/SEU_USUARIO/SEU_REPOSITORIO.git
+   git clone https://github.com/JoaoHenrique32/desafio-tecnico-moura.git
 
-   cd SEU_REPOSITORIO
+   cd desafio-tecnico-moura
 
 2.  **Crie e ative um ambiente virtual:**
 
