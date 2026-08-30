@@ -36,8 +36,11 @@ A aplicação foi projetada para garantir que as respostas geradas sejam restrit
 ### Passo a Passo
 
 1. **Clone o repositório:**
+
    ``bash/terminal``
+
    git clone https://github.com/SEU_USUARIO/SEU_REPOSITORIO.git
+
    cd SEU_REPOSITORIO
 
 2.  **Crie e ative um ambiente virtual:**
@@ -45,18 +48,23 @@ A aplicação foi projetada para garantir que as respostas geradas sejam restrit
     No Windows:
 
     ``Bash/terminal``
+
     python -m venv venv
+
     .\venv\Scripts\activate
 
     No Linux/Mac:
 
     ``Bash/terminal``
+
     python3 -m venv venv
+
     source venv/bin/activate
     
 3.  **Instale as dependências:**
 
     ``Bash/terminal``
+
     pip install -r requirements.txt
     Configure as Variáveis de Ambiente (Chave de API):
     Para manter a segurança do projeto, a chave de API não está versionada no código. Você precisará criar um arquivo local:
@@ -69,7 +77,9 @@ A aplicação foi projetada para garantir que as respostas geradas sejam restrit
 4.  Inicie o Servidor:
 
     ``Bash/terminal``
+
     python app.py
+
     A API estará rodando localmente em [http://127.0.0.1:5000](http://127.0.0.1:5000).
 
 ## 🧪 Como Fazer os Testes
@@ -78,12 +88,13 @@ Com a aplicação rodando, você pode testar o fluxo completo enviando requisiç
 Rota: /perguntar (Método POST)
 Este é o endpoint principal que processa a pergunta em linguagem natural.
 
-Exemplo de Requisição via cURL (Terminal):
+**Exemplo de Requisição via cURL (Terminal):**
 
-Bash
+``Bash``
+
 curl -X POST http://127.0.0.1:5000/perguntar \
 -H "Content-Type: application/json" \
--d "{\"pergunta\": \"Qual é o valor do auxílio creche e como eu peço?\"}"
+-d "{\"pergunta\": \"Qual é o valor do auxílio creche e como eu peço?\"}"  
 Exemplo de Requisição via Postman ou Insomnia:
 
 URL: [http://127.0.0.1:5000/perguntar](http://127.0.0.1:5000/perguntar)
@@ -92,20 +103,25 @@ Body (JSON/raw):
 
 JSON
 {
+    
     "pergunta": "Qual é o valor do auxílio creche e como eu peço?"
+
 }
 Exemplo de Resposta de Sucesso (Status ``200 OK``):
 
 JSON
 {
+    
     "fonte": "faq_beneficios.md",
+
     "pergunta": "Qual é o valor do auxílio creche e como eu peço?",
+
     "resposta": "Olá! Como assistente virtual do Grupo Moura, posso te ajudar com essa informação.\n\nDe acordo com a nossa norma interna...\n\n**Valor:** O valor do Auxílio-Creche é de **R$ 650,00 mensais**...\n\n**Como solicitar:** Você deve abrir um chamado no portal MouraTechRH..."
 }
 
 
 Verificando o Banco de Dados
+
 Após realizar algumas perguntas, o arquivo historico.db será gerado automaticamente na raiz do projeto. Você pode visualizá-lo utilizando extensões de leitura de SQLite no VS Code (como SQLite Viewer) ou softwares gerenciadores de banco de dados (como DBeaver) para consultar a tabela logs_perguntas.
 
-Autor: João Henrique Corrêa de Araújo
-Formação: Estudante de Ciência da Computação
+Autor: João Henrique Corrêa de Araújo  

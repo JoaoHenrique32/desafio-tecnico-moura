@@ -10,6 +10,10 @@ load_dotenv()
 
 app = Flask(__name__)
 
+# ==============================================================================
+# CONFIGURAÇÃO DA IA E PASTAS
+# ==============================================================================
+
 GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
 if not GOOGLE_API_KEY:
     raise ValueError("ERRO: A variável GOOGLE_API_KEY não foi encontrada no arquivo .env!")
@@ -17,6 +21,10 @@ if not GOOGLE_API_KEY:
 cliente_ia = genai.Client(api_key=GOOGLE_API_KEY)
 
 PASTA_DOCUMENTOS = "data"
+
+# ==============================================================================
+# CONFIGURAÇÃO DO BANCO DE DADOS (SQLite)
+# ==============================================================================
 
 def inicializar_banco():
     conexao = sqlite3.connect('historico.db')
@@ -35,14 +43,19 @@ def inicializar_banco():
     
 inicializar_banco()
 
+# ==============================================================================
+# FUNÇÃO PARA CARREGAR OS DOCUMENTOS
+# ==============================================================================
+
 def carregar_documentos():
+    """Lê todos os arquivos .md da pasta /data e retorna uma lista de dicionários."""
     documentos = []
     if not os.path.exists(PASTA_DOCUMENTOS):
         print(f"Aviso: A pasta '{PASTA_DOCUMENTOS}' não foi encontrada")
         return documentos
     
     for nome_arquivo in os.listdir(PASTA_DOCUMENTOS):
-        if nome_arquivo.endswith(".txt") or nome_arquivo.endswith(".md"):
+        if nome_arquivo.endswith(".md"):
             caminho_completo = os.path.join(PASTA_DOCUMENTOS, nome_arquivo)
             with open(caminho_completo, 'r', encoding='utf-8') as arquivo:
                 documentos.append({
@@ -51,6 +64,9 @@ def carregar_documentos():
                 })
     return documentos
 
+# ==============================================================================
+# ENDPOINTS DA API REST
+# ==============================================================================
 
 @app.route('/perguntar', methods=['POST'])
 def fazer_pergunta():
@@ -64,6 +80,11 @@ def fazer_pergunta():
     if not docs:
         return jsonify({"erro": "Nenhum documento encontrado na base de dados."}), 500
     
+    # -------------------------------------------------------------------------
+    # PASSO 1: RECUPERAÇÃO (Retrieval)
+    # Descobre qual documento tem mais a ver com a pergunta usando TF-IDF
+    # -------------------------------------------------------------------------
+    
     textos_dos_docs = [doc["conteudo"] for doc in docs]
     vectorizer = TfidfVectorizer()
     
@@ -76,6 +97,11 @@ def fazer_pergunta():
     documento_relevante = docs[indice_mais_relevante]
     text_relevante = documento_relevante["conteudo"]
     fonte_relevante = documento_relevante["fonte"]
+    
+    # -------------------------------------------------------------------------
+    # PASSO 2: GERAÇÃO (Augmented Generation)
+    # Cria um prompt restritivo e envia para o Gemini
+    # -------------------------------------------------------------------------
     
     prompt = f"""
     Você é um assitente virtual corporativo do Grupo Moura.
